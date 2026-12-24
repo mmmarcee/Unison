@@ -3,3 +3,37 @@ html, body {
   padding: 0;
   height: 100%;
 }
+
+header { 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    padding-left: 2rem; padding-right: 2rem;
+    background-color: var(--bg);
+    border-bottom: 1px solid #a8a8a8;
+    height: 60px;
+}
+a{
+    text-decoration: none;
+}
+
+.logo-name {
+    font-size: 2.5rem;
+    color: var(--text);
+    text-decoration: none;
+}
+.sign-in-btn {
+    background-color: transparent;
+    color: var(--text);
+    border: 1px solid var(--text);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+.sign-in-btn:hover {
+    background-color: var(--text);
+    color: var(--bg);
+}
+

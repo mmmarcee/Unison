@@ -1,0 +1,146 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap");
+
+body {
+  margin: 0;
+}
+
+.room-main-wrapper,
+.room-main-wrapper * {
+  box-sizing: border-box;
+}
+
+.room-main-wrapper {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  background: #111318;
+  color: #f2f3f5;
+  font-family: Manrope, sans-serif;
+}
+
+/* Player column */
+.room-main-section {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+}
+
+section[aria-label="player"] {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #000;
+}
+
+/* also works after YouTube replaces the div with an iframe */
+section[aria-label="player"] > * {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.next-video-container {
+  display: flex;
+  gap: 12px;
+}
+
+/* Chat */
+.chat-container {
+  width: 340px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: #1a1d24;
+}
+
+.chat-header h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.chat-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+
+.chat-form {
+  display: flex;
+  gap: 8px;
+}
+
+/* Inputs and buttons */
+.room-main-wrapper input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid #3a3f4b;
+  border-radius: 10px;
+  background: #111318;
+  color: inherit;
+  font: inherit;
+}
+
+.room-main-wrapper button {
+  height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 10px;
+  background: #262a33;
+  color: #f2f3f5;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.room-main-wrapper .chat-form button {
+  background: var(--btn);
+  color: #111318;
+}
+
+.room-main-wrapper button:hover {
+  filter: brightness(1.15);
+}
+
+.room-main-wrapper input:focus-visible,
+.room-main-wrapper button:focus-visible {
+  outline: 2px solid var(--btn);
+  outline-offset: 2px;
+}
+
+/* Phones */
+@media (max-width: 800px) {
+  .room-main-wrapper {
+    flex-direction: column;
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .room-main-section {
+    flex: none;
+    padding: 12px;
+  }
+
+  section[aria-label="player"] {
+    flex: none;
+    aspect-ratio: 16 / 9;
+  }
+
+  .chat-container {
+    width: 100%;
+    height: 420px;
+    padding: 12px;
+  }
+}
