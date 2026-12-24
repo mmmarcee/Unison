@@ -28,7 +28,7 @@ return (
         Only the host controls the player
       </label>
 
-      <button type="button">Create room</button>
+      <button type="submit">Create room</button>
       <p className="create-room__hint create-room__hint--center">You’ll get a link to share with friends</p>
     </form>
   </main>

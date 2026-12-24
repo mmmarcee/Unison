@@ -1,11 +1,20 @@
-import "./Room.css"
-import Main from "../components/RoomCreatePage/Main"
+import "./RoomHome.css"
+import RoomMain from "../components/RoomPage/Main/Main"
+import Header from "../components/RoomPage/Header/Header"
 
-export function Room() {
+import { useParams } from "react-router-dom"
+
+function roomId(){
+  const {roomId} = useParams<{roomId: string}>()
+  return {roomId}
+}
+
+export function RoomHome() {
   return (
-    <div className="page-wrapper">
-      <Main/>
-
+    <div className="page-wrapper-room">
+      <Header/>
+      
+      <RoomMain/>
     </div>
   )
 }

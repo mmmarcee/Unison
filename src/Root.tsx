@@ -8,7 +8,7 @@ export function Root() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/create" element={<Room />} />
-        <Route path="/room" element={<RoomHome />} />
+        <Route path="/room/:roomId" element={<RoomHome />} />
       </Routes>
     </BrowserRouter>
   )
