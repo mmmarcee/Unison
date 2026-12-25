@@ -1,6 +1,7 @@
 import "./Main.css"
 import { useState, type FormEvent } from "react"
-
+import { useNavigate } from "react-router-dom"
+import { socket } from "../../socket"
 
 export default function MainRoomCreate (){
 type RoomData ={
@@ -16,9 +17,18 @@ const [form , setForm] = useState<RoomData>({
   videoLink: "",
   hostOnly: false
 })
+const navigate = useNavigate()
+
 function handleSubmit(e: FormEvent<HTMLFormElement>) {
-  e.preventDefault() 
-  console.log(form)
+  e.preventDefault()
+
+  socket.emit("room:create", form, (result) => {
+    if (!result.ok) {
+      alert(result.error)
+      return
+    }
+    navigate(`/room/${result.roomId}`, { state: { username: form.username } })
+  })
 }
 
 return (
