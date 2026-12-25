@@ -1,6 +1,9 @@
 import "../../../index.css"
+import { useParams } from "react-router-dom"
 
-export default function Header() {
+
+export default function Header() {  
+  const {roomId} = useParams<{roomId: string}>()
   return (
     <header>
      <div>
@@ -11,7 +14,7 @@ export default function Header() {
      </div>
 
           <div>
-     
+      <h1>Room id: {roomId}</h1>
      </div>
     </header>
   )

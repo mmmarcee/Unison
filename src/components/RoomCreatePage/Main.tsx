@@ -1,30 +1,64 @@
 import "./Main.css"
+import { useState, type FormEvent } from "react"
+
 
 export default function MainRoomCreate (){
+type RoomData ={
+username: string
+roomName: string
+videoLink: string
+hostOnly: boolean
+}
+
+const [form , setForm] = useState<RoomData>({
+  username: "",
+  roomName: "",
+  videoLink: "",
+  hostOnly: false
+})
+function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  e.preventDefault() 
+  console.log(form)
+}
+
 return (
     
   <main className="create-room">
-    <form className="create-room__card">
+    <form className="create-room__card" onSubmit={handleSubmit}>
       <h1>New room</h1>
      
 
       <label className="field">
         Your nickname
-        <input type="text" placeholder="e.g. Timur Balenciaga" />
+        <input type="text" 
+        placeholder="e.g. Timur Balenciaga"
+        value={form.username}
+        onChange={(e) => setForm({ ...form, username: e.target.value })} />
       </label>
 
       <label className="field">
         Room name
-        <input type="text" placeholder="Movie club" />
+        <input type="text" 
+        placeholder="Movie club" 
+        value={form.roomName}
+        onChange={(e) => setForm({ ...form, roomName: e.target.value })}
+        />
       </label>
 
       <label className="field">
         Video link
-        <input type="url" placeholder="YouTube or direct video link" />
+        <input type="url" 
+        placeholder="YouTube or direct video link" 
+        value={form.videoLink}
+        onChange={(e) => setForm({ ...form, videoLink: e.target.value })}
+        />
       </label>
 
       <label className="checkbox">
-        <input type="checkbox" />
+        <input type="checkbox"
+          checked={form.hostOnly}
+  onChange={(e) => setForm({ ...form, hostOnly: e.target.checked })}
+   />
         Only the host controls the player
       </label>
 
