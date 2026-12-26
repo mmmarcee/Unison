@@ -2,26 +2,63 @@ import "./RoomHome.css"
 import RoomMain from "../components/RoomPage/Main/Main"
 import Header from "../components/RoomPage/Header/Header"
 
-import { useEffect } from "react"
+import { useEffect, useState, type FormEvent } from "react"
+import { useLocation, useParams } from "react-router-dom"
 import { socket } from "../socket"
+import type { RoomInfo } from "../../server/src/types"
 
 export function Room() {
+  const { roomId = "" } = useParams()
+  const location = useLocation()
+
+  const [username, setUsername] = useState<string>(location.state?.username ?? "")
+  const [draft, setDraft] = useState("")
+  const [users, setUsers] = useState<RoomInfo["users"]>([])
+  const [error, setError] = useState("")
 
   useEffect(() => {
-  const onConnect = () => console.log("connected", socket.id)
+    if (!username) return
 
-  if (socket.connected) onConnect()
-  socket.on("connect", onConnect)
+    const join = () => {
+      socket.emit("room:join", { roomId, username }, (result) => {
+        if (result.ok) setUsers(result.room.users)
+        setError(result.ok ? "" : result.error)
+      })
+    }
 
-  return () => {
-    socket.off("connect", onConnect)
+    socket.on("room:users", setUsers)
+    socket.on("connect", join)
+    if (socket.connected) join()
+
+    return () => {
+      socket.off("room:users", setUsers)
+      socket.off("connect", join)
+      socket.emit("room:leave", roomId)
+    }
+  }, [roomId, username])
+
+  function handleJoin(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    setUsername(draft.trim())
   }
-}, [])
+
+  if (!username) {
+    return (
+      <form onSubmit={handleJoin}>
+        <input placeholder="Your nickname" maxLength={20} value={draft}
+          onChange={(e) => setDraft(e.target.value)} />
+        <button type="submit">Join</button>
+      </form>
+    )
+  }
+
+  if (error) return <p>{error}</p>
+
   return (
     <div className="page-wrapper-room">
-      <Header/>
-      
-      <RoomMain/>
+      <Header />
+    
+      <RoomMain users={users}/>
     </div>
   )
 }

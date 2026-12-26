@@ -1,6 +1,12 @@
 import "./MainR.css"
+import type { RoomInfo } from "../../../../server/src/types"
 
-export default function RoomMain (){
+type Props = {
+  users: RoomInfo["users"]
+}
+
+
+export default function RoomMain({ users }: Props) {
 return (
     <main className="room-main-wrapper">
               <section aria-label="room main section" className="room-main-section" >
@@ -12,6 +18,7 @@ return (
                     <input type="text" id="next-video-input" placeholder="Enter next video link" />
                     <button id="next-video-button">Load Video</button>
                 </section>
+                <p>In the room: {users.map((user) => user.username).join(", ")}</p>
 
             </section>
                             
