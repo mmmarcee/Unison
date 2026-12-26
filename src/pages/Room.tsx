@@ -58,7 +58,7 @@ export function Room() {
     <div className="page-wrapper-room">
       <Header />
     
-      <RoomMain users={users}/>
+      <RoomMain users={users} roomId={roomId} />
     </div>
   )
 }

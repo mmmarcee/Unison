@@ -89,6 +89,15 @@ io.on("connection", (socket) => {
     done({ ok: true, room: { roomName, videoLink, hostOnly, users: userList(room) } })
   })
 
+  socket.on("chat:send", (data) => {
+    const roomId = clean(data?.roomId, 36)
+    const text = clean(data?.text, 500)
+    // писать может только тот, кто вошёл в эту комнату
+    const username = rooms.get(roomId)?.users.get(socket.id)
+    if (!username || !text) return
+    io.to(roomId).emit("chat:message", { id: randomUUID(), username, text })
+  })
+
   socket.on("room:leave", (roomId) => {
     socket.leave(roomId)
     leave(roomId, socket.id)

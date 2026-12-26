@@ -1,12 +1,13 @@
 import "./MainR.css"
 import type { RoomInfo } from "../../../../server/src/types"
-
+import Chat from "../Chat/Chat"
 type Props = {
   users: RoomInfo["users"]
+  roomId: string
 }
 
 
-export default function RoomMain({ users }: Props) {
+export default function RoomMain({ users , roomId }: Props) {
 return (
     <main className="room-main-wrapper">
               <section aria-label="room main section" className="room-main-section" >
@@ -22,16 +23,7 @@ return (
 
             </section>
                             
-                 <aside aria-label="chat" className="chat-container">
-                    <div className="chat-header">
-                        <h3>Chat</h3>
-                    </div>
-                    <div className="chat-messages" id="chat-messages"></div>
-                    <form id="chat-form" className="chat-form">
-                        <input type="text" id="chat-input" placeholder="Type a message..." />
-                        <button type="submit">Send</button>
-                    </form>
-                </aside>
+                 <Chat roomId={roomId} />
      
     </main>
 )
