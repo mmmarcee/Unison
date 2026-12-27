@@ -1,32 +1,62 @@
-# React + TypeScript + Vite
+# Unison
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Watch YouTube together with friends: create a room, share the link, and the video stays in sync for everyone.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Rooms joined by link, no sign-up needed
+- Synchronized play, pause, seek and video change
+- Room chat
+- Participant list
+- Optional “only the host controls the player” mode
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Client:** React, TypeScript, Vite, React Router, Socket.IO client, YouTube IFrame API
+- **Server:** Node.js, Express, Socket.IO, TypeScript
 
-## Expanding the Oxlint configuration
+## Getting started
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+Requires a recent Node.js LTS version.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+git clone https://github.com/mmmarcee/Unison.git
+cd Unison
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Start the server:
+
+```bash
+cd server
+npm install
+npm run dev
+```
+
+Start the client in a second terminal, from the project root:
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:5174. The server runs on http://localhost:3001.
+
+## Project structure
+
+```
+src/            React client
+server/src/     Socket.IO server
+  types.ts      event types shared by client and server
+```
+
+## Limitations
+
+- YouTube links only
+- Rooms are stored in memory and disappear when the server restarts
+- Chat history is not saved
+
+## Roadmap
+
+- [ ] Deploy
+- [ ] Direct video links (mp4, m3u8)
+- [ ] Accounts
