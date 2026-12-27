@@ -46,11 +46,23 @@ export function Room() {
 
   if (!username) {
     return (
-      <form onSubmit={handleJoin}>
-        <input placeholder="Your nickname" maxLength={20} value={draft}
-          onChange={(e) => setDraft(e.target.value)} />
-        <button type="submit">Join</button>
-      </form>
+      <main className="room-join-page">
+        <form className="room-join-card" onSubmit={handleJoin}>
+          <span className="room-join-eyebrow">UNISON ROOM</span>
+          <h1>Join the room</h1>
+          <p>Enter the name that other participants will see.</p>
+          <label htmlFor="room-nickname">Your name</label>
+          <input
+            id="room-nickname"
+            autoComplete="nickname"
+            placeholder="For example, Alex"
+            maxLength={20}
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+          />
+          <button type="submit">Join</button>
+        </form>
+      </main>
     )
   }
 
