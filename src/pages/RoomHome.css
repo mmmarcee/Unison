@@ -1,7 +1,56 @@
-.page-wrapper-room{
+.page-wrapper-room {
   background: var(--bg);
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
   margin: 0;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+}
+
+.page-wrapper-room > header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex: 0 0 60px;
+  box-sizing: border-box;
+  height: 60px;
+  min-height: 60px;
+  background: #111318;
+  border-bottom-color: #2b2f38;
+}
+
+.page-wrapper-room > header h1 {
+  margin: 0;
+}
+
+.page-wrapper-room > header .logo-name {
+  font-size: 1.75rem;
+}
+
+.page-wrapper-room > header > div:last-child {
+  min-width: 0;
+}
+
+.page-wrapper-room > header > div:last-child h1 {
+  overflow: hidden;
+  font-size: 1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 800px) {
+  .page-wrapper-room {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .page-wrapper-room > header {
+    padding: 8px 12px;
+  }
+
+  .page-wrapper-room > header .logo-name {
+    font-size: 1.5rem;
+  }
 }

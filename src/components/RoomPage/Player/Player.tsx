@@ -147,7 +147,7 @@ export default function Player({ roomId }: Props) {
 
   return (
     <>
-      <section aria-label="player">
+      <section aria-label="player" className="room-player">
         <div ref={boxRef}></div>
       </section>
       <form className="next-video-container" onSubmit={handleSubmit}>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="124" height="105" viewBox="0 0 124 105" fill="none">
+<defs>
+<linearGradient id="u" x1="20" y1="15" x2="105" y2="99" gradientUnits="userSpaceOnUse"><stop stop-color="#BD2BED"/><stop offset=".37" stop-color="#7823E9"/><stop offset=".63" stop-color="#4521D9"/><stop offset="1" stop-color="#287EEA"/></linearGradient>
+<linearGradient id="r" x1="63" y1="99" x2="104" y2="19" gradientUnits="userSpaceOnUse"><stop stop-color="#2456DF"/><stop offset=".55" stop-color="#268AEF"/><stop offset="1" stop-color="#6C82F4"/></linearGradient>
+<linearGradient id="p" x1="50" y1="35" x2="82" y2="68" gradientUnits="userSpaceOnUse"><stop stop-color="#AC34ED"/><stop offset="1" stop-color="#7739F0"/></linearGradient>
+</defs>
+<path d="M27 12c-6.63 0-12 5.37-12 12v35c0 22.64 18.36 41 41 41h15c22.09 0 40-17.91 40-40V24c0-6.63-5.37-12-12-12s-12 5.37-12 12v36c0 15.46-12.54 28-28 28h-2c-9.94 0-18-8.06-18-18V24c0-6.63-5.37-12-12-12Z" fill="url(#u)"/>
+<path d="M99 12c6.63 0 12 5.37 12 12v36c0 22.09-17.91 40-40 40H56c-2.23 0-4.42-.18-6.55-.53C70.85 96.26 87 79.79 87 60V24c0-6.63 5.37-12 12-12Z" fill="url(#r)"/>
+<path d="M50 38.3c0-3.85 4.17-6.26 7.5-4.33l22 12.7c3.33 1.92 3.33 6.74 0 8.66l-22 12.7c-3.33 1.93-7.5-.48-7.5-4.33V38.3Z" fill="url(#p)"/>
+</svg>

@@ -20,7 +20,9 @@ export function Room() {
     if (!username) return
 
     const join = () => {
-      socket.emit("room:join", { roomId, username }, (result) => {
+      const hostKey = sessionStorage.getItem(`host:${roomId}`) ?? undefined
+
+      socket.emit("room:join", { roomId, username, hostKey }, (result) => {
         if (result.ok) setUsers(result.room.users)
         setError(result.ok ? "" : result.error)
       })

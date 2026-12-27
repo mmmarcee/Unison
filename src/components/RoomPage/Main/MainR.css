@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap");
+
 
 body {
   margin: 0;
@@ -10,35 +10,34 @@ body {
 }
 
 .room-main-wrapper {
-  display: flex;
-  height: 100vh;
-  height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
   background: #111318;
   color: #f2f3f5;
-  font-family: Manrope, sans-serif;
 }
 
-/* Player column */
 .room-main-section {
-  flex: 1;
-  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
+  min-height: 0;
   padding: 24px;
 }
 
-section[aria-label="player"] {
+.room-player {
+  display: flex;
   flex: 1;
   min-height: 0;
-  display: flex;
   overflow: hidden;
   border-radius: 14px;
   background: #000;
 }
 
-/* also works after YouTube replaces the div with an iframe */
-section[aria-label="player"] > * {
+.room-player > * {
   width: 100%;
   height: 100%;
   border: 0;
@@ -49,15 +48,69 @@ section[aria-label="player"] > * {
   gap: 12px;
 }
 
-/* Chat */
+.room-users-panel {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.room-users-panel h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.room-users-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: 88px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.room-users-list li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 6px 10px;
+  overflow-wrap: anywhere;
+  border: 1px solid #303541;
+  border-radius: 8px;
+  background: #1a1d24;
+}
+
+.room-host-badge {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #373044;
+  color: #d7b8ff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.room-main-section > p {
+  margin: 0;
+  color: #ffb4ab;
+}
+
 .chat-container {
-  width: 340px;
-  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
+  min-height: 0;
   padding: 24px;
+  overflow: hidden;
+  border-left: 1px solid #2b2f38;
   background: #1a1d24;
+}
+
+.chat-header {
+  flex: 0 0 auto;
 }
 
 .chat-header h3 {
@@ -66,26 +119,39 @@ section[aria-label="player"] > * {
 }
 
 .chat-messages {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 14px;
+  min-height: 0;
+  overflow-y: auto;
   overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+
+.chat-messages > div {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #232731;
+}
+
+.chat-messages strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #d7b8ff;
 }
 
 .chat-form {
   display: flex;
+  flex: 0 0 auto;
   gap: 8px;
 }
 
-/* Inputs and buttons */
 .room-main-wrapper input {
   flex: 1;
   min-width: 0;
-  height: 48px;
-  padding: 0 16px;
+  height: 44px;
+  padding: 0 12px;
   border: 1px solid #3a3f4b;
   border-radius: 10px;
   background: #111318;
@@ -94,8 +160,8 @@ section[aria-label="player"] > * {
 }
 
 .room-main-wrapper button {
-  height: 48px;
-  padding: 0 20px;
+  min-height: 44px;
+  padding: 0 16px;
   border: 0;
   border-radius: 10px;
   background: #262a33;
@@ -120,12 +186,12 @@ section[aria-label="player"] > * {
   outline-offset: 2px;
 }
 
-/* Phones */
 @media (max-width: 800px) {
   .room-main-wrapper {
+    display: flex;
     flex-direction: column;
-    height: auto;
-    min-height: 100dvh;
+    min-height: 0;
+    overflow: visible;
   }
 
   .room-main-section {
@@ -133,14 +199,30 @@ section[aria-label="player"] > * {
     padding: 12px;
   }
 
-  section[aria-label="player"] {
+  .room-player {
     flex: none;
+    width: 100%;
     aspect-ratio: 16 / 9;
+  }
+
+  .room-users-list {
+    max-height: 104px;
   }
 
   .chat-container {
     width: 100%;
     height: 420px;
-    padding: 12px;
+    padding: 16px 12px;
+    border-top: 1px solid #2b2f38;
+    border-left: 0;
+  }
+
+  .next-video-container {
+    gap: 8px;
+  }
+
+  .next-video-container button,
+  .chat-form button {
+    padding: 0 12px;
   }
 }

@@ -1,18 +1,14 @@
 import "../../../index.css"
+import "./Header.css"
+import logo from "../../../assets/logo (1).svg"
 
 export default function Header() {
   return (
-    <header>
-     <div>
-        <a href="/">
-            
-          <h1 className="logo-name">Unison</h1>
-        </a>
-     </div>
-
-          <div>
-        <button className="sign-in-btn">Sign In</button>
-     </div>
+    <header className="home-header">
+      <a className="home-brand" href="/">
+        <img src={logo} alt="" />
+        <h1 className="logo-name">Unison</h1>
+      </a>
     </header>
   )
 }

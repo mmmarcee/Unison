@@ -27,6 +27,7 @@ function handleSubmit(e: FormEvent<HTMLFormElement>) {
       alert(result.error)
       return
     }
+    sessionStorage.setItem(`host:${result.roomId}`, result.hostKey)
     navigate(`/room/${result.roomId}`, { state: { username: form.username } })
   })
 }

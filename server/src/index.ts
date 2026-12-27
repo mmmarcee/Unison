@@ -23,6 +23,7 @@ type Room = {
   videoLink: string
   hostOnly: boolean
   hostId: string
+  hostKey: string // секрет, по которому создатель возвращает права
   users: Map<string, string> // socket.id -> ник
   playing: boolean
   time: number // секунда видео на момент updatedAt
@@ -75,6 +76,7 @@ io.on("connection", (socket) => {
       videoLink,
       hostOnly: data.hostOnly === true,
       hostId: socket.id,
+      hostKey: randomUUID(),
       users: new Map(),
       playing: false,
       time: 0,
@@ -82,7 +84,7 @@ io.on("connection", (socket) => {
     }
     rooms.set(roomId, room)
     deleteLater(roomId, room)
-    done({ ok: true, roomId })
+    done({ ok: true, roomId, hostKey: room.hostKey })
   })
 
   socket.on("room:join", (data, done) => {
@@ -95,6 +97,7 @@ io.on("connection", (socket) => {
 
     clearTimeout(room.timer)
     socket.join(roomId)
+    if (data.hostKey === room.hostKey) room.hostId = socket.id
     room.users.set(socket.id, username)
     io.to(roomId).emit("room:users", userList(room))
 
